@@ -1,89 +1,65 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Dragones Maps - Inicio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="InicioStyle.css" />
-    <link rel="stylesheet" href="InicioInciarSesion.css" /> 
-    <link rel="icon" type="image/x-icon" href="Image/Icono.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b6b3a">
+  <title>Dragones Maps | Crear cuenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css?v=20260820-2">
+  <link rel="stylesheet" href="assets/css/home.css?v=20260820-3">
+  <link rel="stylesheet" href="assets/css/auth.css?v=20260821-4">
+  <link rel="icon" type="image/x-icon" href="assets/images/branding/favicon.ico?v=20260820-2">
 </head>
-<body>
-  <header class="top-bar">
-  <div class="top-left">
-    <img src="https://img.icons8.com/?size=100&id=S5biqohaDgd1&format=png&color=000000"
-         alt="Menú" class="menu-icon" onclick="togglePanel()" />
-    <a href="index.html" class="top-title">DRAGONES MAPS</a>
-  </div>
+<body class="auth-page">
+  <header class="simple-header">
+    <a class="brand" href="index.html" aria-label="Dragones Maps"><span class="brand__images" aria-hidden="true"><img class="brand__symbol" src="assets/images/branding/dragon-logo-transparent.png" alt="" width="371" height="706"><span class="brand__text">DRAGONES MAPS</span></span><span class="sr-only">Dragones Maps</span></a>
+    <a class="simple-link" href="index.html">Continuar sin cuenta</a>
+  </header>
 
-</header>
-    <!-- Barra lateral reutilizada -->
-    <div class="panel-lateral activo">
-    <div class="nav-item">
-    <a href="index.html">
-        <img src="https://img.icons8.com/?size=100&id=3723&format=png&color=000000" alt="Mapa" />
-    </a>
-    </div>
-    <div class="nav-item">
-        <img src="https://img.icons8.com/?size=100&id=23&format=png&color=000000" alt="Agenda" />
-    </div>
-    </div>
-<body>
-    
-<div class="inicio-container">
-  <div class="fila-principal">
-    <img src="Image/DragonLogo.JPG" alt="Logo del dragón" class="logo-dragones" />
-
-    <div class="contenido-lateral">
-      <h1 class="titulo-maps">CREAR CUENTA</h1>
-
-      <div class="campo-input">
-        <label for="nombre">NOMBRE</label>
-        <input type="text" id="nombre" name="nombre" placeholder="TU NOMBRE COMPLETO" />
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <a class="auth-back" href="Inicio.html" aria-label="Volver al inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        Volver
+      </a>
+      <div class="auth-card__heading">
+        <span class="auth-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15a6 6 0 0 0-6 6m6-6a6 6 0 0 1 6 6m-6-6a4 4 0 1 0 0-8m7-4v6m3-3h-6"/></svg></span>
+        <p class="eyebrow">Registro seguro con Supabase</p>
+        <h1 id="auth-title">Crea tu cuenta</h1>
+        <p>La cuenta es opcional y no limita el acceso al mapa.</p>
       </div>
 
-      <div class="campo-input">
-        <label for="correo">CORREO</label>
-        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" />
-      </div>
+      <button class="google-auth-button" type="button" data-google-signin>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 12.2c0-.7-.06-1.2-.2-1.75H12v3.32h5.37a4.6 4.6 0 0 1-2 3.02v2.15h3.24c1.9-1.75 2.74-4.32 2.74-6.74Z"/><path fill="#34A853" d="M12 21.7c2.7 0 4.98-.9 6.64-2.76l-3.24-2.15c-.9.6-2.05.96-3.4.96-2.61 0-4.82-1.76-5.61-4.13H3.04v2.22A10.03 10.03 0 0 0 12 21.7Z"/><path fill="#FBBC05" d="M6.39 13.62a6 6 0 0 1 0-3.83V7.57H3.04a10.03 10.03 0 0 0 0 8.27l3.35-2.22Z"/><path fill="#EA4335" d="M12 5.66c1.47 0 2.79.5 3.82 1.5l2.88-2.8A9.66 9.66 0 0 0 12 1.7a10.03 10.03 0 0 0-8.96 5.87l3.35 2.22C7.18 7.42 9.39 5.66 12 5.66Z"/></svg>
+        <span>Continuar con Google</span>
+      </button>
+      <div class="auth-divider"><span>o crea una cuenta con correo</span></div>
 
-      <div class="campo-input">
-        <label for="password">CONTRASEÑA</label>
-        <input type="password" id="password" name="password" placeholder="********" />
-      </div>
+      <form class="auth-form" data-auth-form="register" novalidate>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Tu nombre completo" autocomplete="name" minlength="2" maxlength="100" required>
 
-      <div class="campo-input">
-        <label for="confirmar">CONFIRMAR CONTRASEÑA</label>
-        <input type="password" id="confirmar" name="confirmar" placeholder="********" />
-      </div>
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" placeholder="ejemplo@correo.com" autocomplete="email" required>
 
-      <div class="botones">
-        <button class="boton-verde">REGISTRARSE</button>
-        <a href="Inicio.html">
-            <button class="boton-verde">CANCELAR</button>
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
-<script type="module">
-  import { registrarUsuario } from "./auth.js";
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" minlength="6" required>
 
-  const botonRegistrar = document.querySelector(".boton");
-  botonRegistrar.addEventListener("click", () => {
-    const nombre = document.getElementById("nombre").value.trim();
-    const correo = document.getElementById("correo").value.trim();
-    const password = document.getElementById("password").value.trim();
-    const confirmar = document.getElementById("confirmar").value.trim();
+        <label for="confirmar">Confirmar contraseña</label>
+        <input id="confirmar" name="confirmar" type="password" placeholder="Repite tu contraseña" autocomplete="new-password" minlength="6" required>
 
-    registrarUsuario(nombre, correo, password, confirmar);
-  });
-</script>
+        <p class="form-status" data-auth-status role="status" hidden></p>
+        <button class="primary-button primary-button--wide" type="submit" data-label="Crear cuenta"><span>Crear cuenta</span></button>
+      </form>
 
+      <p class="auth-switch">¿Ya tienes una cuenta? <a href="InicioIniciarSesion.html">Inicia sesión</a></p>
+    </section>
+    <aside class="auth-visual" aria-hidden="true"><img src="assets/images/branding/dragon-logo-transparent.png" alt="" width="371" height="706"><p>Encuentra lo que necesitas dentro de la UTFV.</p></aside>
+  </main>
 
+  <script type="module" src="assets/js/auth-forms.js?v=20260821-4"></script>
 </body>
 </html>
-
-
-

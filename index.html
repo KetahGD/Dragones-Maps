@@ -1,96 +1,157 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>DRAGONES MAPS</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/x-icon" href="Image/Icono.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6b3a">
+  <meta name="description" content="Mapa interactivo del campus de la Universidad Tecnológica Fidel Velázquez.">
+  <title>Dragones Maps | Mapa del campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/app.css?v=20260821-4">
+  <link rel="icon" type="image/x-icon" href="assets/images/branding/favicon.ico?v=20260820-2">
 </head>
-<body>
+<body class="map-page">
+  <header class="top-bar">
+    <div class="top-bar__main">
+      <button class="icon-button menu-button" type="button" data-menu-button aria-label="Abrir menú" aria-controls="main-menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="index.html" aria-label="Dragones Maps, mapa principal">
+        <span class="brand__images" aria-hidden="true">
+          <img class="brand__symbol" src="assets/images/branding/dragon-logo-transparent.png" alt="" width="371" height="706">
+          <span class="brand__text">DRAGONES MAPS</span>
+        </span>
+        <span class="sr-only">Dragones Maps</span>
+      </a>
+      <a class="icon-button profile-button" href="Inicio.html" aria-label="Cuenta y opciones de usuario">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+      </a>
+    </div>
 
-<header class="top-bar">
-  <div class="top-left">
-    <img src="https://img.icons8.com/?size=100&id=S5biqohaDgd1&format=png&color=000000"
-         alt="Menú" class="menu-icon" onclick="togglePanel()" />
-    <span class="top-title">DRAGONES MAPS</span>
-  </div>
+    <div class="map-search" role="search">
+      <svg class="map-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <label class="sr-only" for="map-search-input">Buscar un edificio o servicio</label>
+      <input id="map-search-input" data-map-search-input type="search" placeholder="Buscar edificio o servicio…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="map-search-results" aria-expanded="false">
+      <div id="map-search-results" class="search-results" data-map-search-results role="listbox" hidden></div>
+    </div>
+  </header>
 
-  <div class="search-right">
-<div class="busqueda-container">
-  <div class="busqueda-wrapper">
-    <input type="text" id="busqueda" placeholder="Buscar edificio..." onkeyup="filtrarSugerencias(event)" autocomplete="off">
-    <img src="https://img.icons8.com/?size=100&id=3723&format=png&color=000000" alt="Buscar" class="icono-busqueda" />
-  </div>
-  <div id="sugerencias" class="sugerencias"></div>
-</div>
-  <a href="Inicio.html" class="icono-perfil-link">
-    <img src="https://img.icons8.com/?size=100&id=0PXqKKGn88m8&format=png&color=000000" alt="Perfil" class="icono-perfil" />
-  </a>
-  </div>
-</header>
-
-<!-- Panel Lateral -->
-<div id="panel" class="panel-lateral">
-  <div class="nav-item">
-    <img src="https://img.icons8.com/?size=100&id=3723&format=png&color=000000" alt="">
-    <span>Marcadores</span>
-  </div>
-  <div class="nav-item">
-    <a href="calendario.html">
-      <img src="https://img.icons8.com/?size=100&id=23&format=png&color=000000" alt="">
+  <nav id="main-menu" class="side-menu" data-menu-panel aria-label="Navegación principal" aria-hidden="true">
+    <div class="side-menu__header">
+      <img class="side-menu__logo" src="assets/images/branding/dragon-logo-transparent.png" alt="" width="371" height="706">
+      <div><img class="side-menu__wordmark" src="assets/images/branding/dragones-maps-transparent.png" alt="Dragones Maps" width="534" height="277"><small>Explora la UTFV</small></div>
+    </div>
+    <a class="side-menu__link is-current" href="index.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Zm0 0V3m6 18V6"/></svg>
+      <span>Mapa del campus</span>
+    </a>
+    <a class="side-menu__link" href="calendario.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
       <span>Calendario</span>
     </a>
-  </div>
-
-  <div class="nav-item">
-    <a href="directorio.html">
-      <img src="https://img.icons8.com/?size=100&id=14312&format=png&color=000000" alt="">
+    <a class="side-menu__link" href="directorio.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
       <span>Directorio</span>
     </a>
+    <a class="side-menu__link" href="Inicio.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>Mi cuenta</span>
+    </a>
+    <p class="side-menu__note">La información de algunos espacios continúa en actualización.</p>
+  </nav>
+  <button class="menu-overlay" type="button" data-menu-overlay aria-label="Cerrar menú" hidden></button>
+
+  <main class="map-shell">
+    <div id="map" aria-label="Mapa interactivo del campus"></div>
+
+    <section class="filter-bar" data-category-filters aria-label="Filtrar lugares por categoría"></section>
+
+    <div class="map-controls" aria-label="Controles del mapa">
+      <button class="map-control" type="button" data-route-open aria-label="Planear una ruta entre edificios" title="Planear ruta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h3a2 2 0 0 0 2-2v-8a2 2 0 0 1 2-2h1M10 10l3 3 3-3"/></svg>
+      </button>
+      <button class="map-control map-control--primary" type="button" data-locate aria-label="Mostrar mi ubicación" title="Mi ubicación">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>
+      </button>
+      <button class="map-control" type="button" data-map-reset aria-label="Restablecer vista del campus" title="Ver todo el campus">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <span class="map-controls__divider"></span>
+      <button class="map-control" type="button" data-zoom-in aria-label="Acercar mapa">+</button>
+      <button class="map-control" type="button" data-zoom-out aria-label="Alejar mapa">−</button>
+    </div>
+
+    <div class="location-status" data-location-status aria-live="polite" hidden></div>
+
+    <aside class="place-panel" data-place-panel aria-hidden="true" aria-labelledby="place-title" hidden>
+      <button class="icon-button place-panel__close" type="button" data-place-close aria-label="Cerrar información del lugar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="place-panel__handle" aria-hidden="true"></div>
+      <img class="place-panel__image" data-place-image src="" alt="" width="720" height="420" decoding="async">
+      <div class="place-panel__body">
+        <span class="category-badge" data-place-category></span>
+        <h1 id="place-title" data-place-title></h1>
+        <p class="place-panel__official" data-place-official hidden></p>
+        <p class="place-panel__summary" data-place-summary></p>
+        <button class="secondary-button place-panel__route" type="button" data-route-to>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h3a2 2 0 0 0 2-2v-8a2 2 0 0 1 2-2h3"/></svg>
+          <span>Cómo llegar</span>
+        </button>
+        <div data-place-sections></div>
+        <div class="panorama-buttons" data-place-panoramas hidden></div>
+      </div>
+    </aside>
+
+    <aside class="route-panel" data-route-panel aria-hidden="true" aria-labelledby="route-title" hidden>
+      <div class="route-panel__handle" aria-hidden="true"></div>
+      <header class="route-panel__header">
+        <div><span>Guía del campus</span><h2 id="route-title">Ruta peatonal</h2></div>
+        <button class="icon-button" type="button" data-route-close aria-label="Cerrar planificador de ruta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form class="route-form" data-route-form>
+        <label for="route-origin">Punto de partida</label>
+        <select id="route-origin" data-route-origin required><option value="">Selecciona un edificio o espacio</option></select>
+        <button class="route-swap" type="button" data-route-swap aria-label="Intercambiar origen y destino" title="Intercambiar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 3-3 3 3M10 4v14M17 17l-3 3-3-3M14 20V6"/></svg>
+        </button>
+        <label for="route-destination">Destino</label>
+        <select id="route-destination" data-route-destination required><option value="">Selecciona el destino</option></select>
+        <button class="primary-button primary-button--wide" type="submit" data-route-submit><span>Trazar ruta</span></button>
+      </form>
+      <p class="route-status" data-route-status data-state="neutral" aria-live="polite">Selecciona dos lugares para comenzar.</p>
+      <div class="route-summary" data-route-summary hidden>
+        <strong><span data-route-distance></span><small>Distancia aproximada</small></strong>
+        <strong><span data-route-duration></span><small>Tiempo caminando</small></strong>
+      </div>
+      <ol class="route-steps" data-route-steps></ol>
+      <p class="route-disclaimer">Ruta orientativa basada en senderos de OpenStreetMap. Verifica la señalización y condiciones del campus.</p>
+    </aside>
+  </main>
+
+  <div class="panorama-modal" data-panorama-modal role="dialog" aria-modal="true" aria-labelledby="panorama-title" hidden>
+    <button class="panorama-modal__backdrop" type="button" data-panorama-close aria-label="Cerrar panorama"></button>
+    <section class="panorama-modal__content">
+      <header>
+        <div><span>Vista panorámica</span><h2 id="panorama-title" data-panorama-title></h2></div>
+        <button class="icon-button" type="button" data-panorama-close aria-label="Cerrar panorama">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="panorama-modal__viewer" data-panorama-viewer></div>
+      <div class="panorama-modal__status" data-panorama-status aria-live="polite">Cargando panorama…</div>
+      <p class="panorama-modal__hint">Arrastra para explorar · usa la rueda o los controles para acercar</p>
+    </section>
   </div>
-</div>
 
-<!-- Mapa y Controles -->
-<div id="overlay" class="overlay" onclick="togglePanel()"></div>
-<div id="map"></div>
+  <div class="toast-container" data-toast-container aria-live="polite"></div>
 
-<div class="zoom-controls">
-  <button onclick="map.zoomIn()">+</button>
-  <button onclick="map.zoomOut()">−</button>
-</div>
-
-<!-- Panorama -->
-<div class="iframe-container">
-<iframe id="panorama" allowfullscreen="true" allow="accelerometer; magnetometer; gyroscope"
-        src="https://panoraven.com/es/embed/oxnUHagvOJ">
-</iframe>
-
-</div>
-
-<!-- Info del Edificio (solo uno, centralizado) -->
-<div id="info-edificio" style="display: none;">
-  <img src="" alt="Imagen del edificio" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 10px;">
-  <div class="texto">
-    <p></p>
-  </div>
-  <iframe width="100%" height="200" style="margin-top: 10px; border-radius: 8px;" allowfullscreen></iframe>
-  <button onclick="cerrarInfo()" >Cerrar</button>
-</div>
-
-<!-- Scripts -->
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script src="script.js"></script>
-
-<!-- Indicador de proximidad -->
-<div id="proximidad-edificio" class="proximidad-edificio">
-  <span id="texto-proximidad">Buscando ubicación...</span>
-</div>
-
-
-  
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="assets/js/map.js?v=20260821-4"></script>
 </body>
 </html>
-
-
